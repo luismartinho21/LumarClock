@@ -1,0 +1,102 @@
+name: Android CI & Play Store Release (LumarClock)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Web dependencies & Build
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Run Android Lint
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew lintRelease
+
+  deploy-internal:
+    needs: build-and-lint
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & Sync Capacitor
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build & Sync Android
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Setup Ruby for Fastlane
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install Fastlane
+        run: gem install fastlane
+
+      - name: Decode Keystore & Play Store JSON Key
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PLAY_STORE_JSON_KEY: ${{ secrets.PLAY_STORE_JSON_KEY }}
+        run: |
+          if [ -z "$PLAY_STORE_JSON_KEY" ]; then
+            echo "PLAY_STORE_JSON_KEY secret not configured — skipping upload."
+            exit 0
+          fi
+          echo "$PLAY_STORE_JSON_KEY" > play-store-key.json
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
+          fi
+
+      - name: Build AAB & Upload to Play Console (Internal Track)
+        working-directory: android
+        if: env.PLAY_STORE_JSON_KEY != ''
+        env:
+          PLAY_STORE_JSON_KEY: ${{ secrets.PLAY_STORE_JSON_KEY }}
+          PLAY_STORE_JSON_KEY_PATH: play-store-key.json
+        run: |
+          chmod +x gradlew
+          fastlane internal

@@ -1,0 +1,21 @@
+default_platform(:android)
+
+platform :android do
+  desc "Run Android Lint checks"
+  lane :lint do
+    gradle(task: "lintRelease")
+  end
+
+  desc "Build signed AAB and upload to Google Play Internal track"
+  lane :internal do
+    gradle(task: "clean bundleRelease")
+    upload_to_play_store(
+      track: "internal",
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      release_status: ENV["PLAY_RELEASE_STATUS"] || "draft",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

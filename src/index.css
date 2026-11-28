@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-rose-500 selection:text-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom pulsing strobe for the intense alarm */
+@keyframes intense-strobe {
+  0%, 100% {
+    background-color: #020617;
+  }
+  50% {
+    background-color: #7f1d1d;
+  }
+}
+
+@keyframes flash-screen {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-strobe {
+  animation: intense-strobe 0.4s infinite ease-in-out;
+}
+
+.animate-flash {
+  animation: flash-screen 0.2s infinite ease-in-out;
+}
+
+/* Digital clock glow effect */
+.neon-glow {
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.6), 0 0 40px rgba(56, 189, 248, 0.3);
+}
+
+.neon-glow-red {
+  text-shadow: 0 0 20px rgba(239, 68, 68, 0.8), 0 0 50px rgba(239, 68, 68, 0.5);
+}
+
+.neon-glow-amber {
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.8), 0 0 50px rgba(245, 158, 11, 0.4);
+}
+
+/* Force Tabular Numbers to eliminate any horizontal shift / wiggle */
+.font-digital {
+  font-family: 'Chakra Petch', monospace, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Center and clean native time input if rendered */
+input[type="time"] {
+  text-align: center !important;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+  -webkit-appearance: none !important;
+}
+
+input[type="time"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
