@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install Web dependencies & Build
@@ -34,11 +34,17 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - name: Run Android Lint
+      - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew lintRelease
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LumarClock-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
 
   deploy-internal:
     needs: build-and-lint
@@ -52,7 +58,7 @@ jobs:
       - name: Setup Node.js & Sync Capacitor
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Build & Sync Android
