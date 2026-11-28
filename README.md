@@ -1,40 +1,31 @@
-# ⏰ DespertaBrabo - Despertador Inteligente com Desafios
+# ⏰ LumarClock - Despertador Brutal Anti-Soneca com Desafios
 
-Um aplicativo moderno e potente de despertador que:
-1. **Acompanha o relógio e os ciclos de sono (90 minutos)** durante a noite e desperta você na **fase de sono leve** (janela inteligente), eliminando a inércia do sono, o cansaço ao acordar e a dor de cabeça.
-2. **Toca sons de altíssima intensidade (Ultra Volume Boost)** com frequências acústicas penetrantes sintetizadas em tempo real via **Web Audio API** (Sirene Nuclear, Beep Infernal de 4kHz, Airhorn de Trem e Pulso Tritone).
-3. **Bloqueia o desligamento até a conclusão de Desafios Mentais e Físicos**: nada de botão de soneca fácil! O som continuará tocando até você provar que seu cérebro acordou.
+Um aplicativo moderno, ultra-potente e direto ao ponto concebido para acordar até os sonos mais pesados e anular qualquer procrastinação matinal:
 
----
+1. **Sons de Altíssima Intensidade Acústica**:
+   - 🎲 **Caos Aleatório (Anti-Habituação)**: Sorteia e troca dinamicamente entre frequências sonoras estridentes a cada despertar para que o cérebro nunca se acostume com o som do despertador.
+   - 🚨 **Sirene Nuclear / Tornado**: Varredura senoidal estridente com subgrave de alta pressão.
+   - 📢 **Klaxon do Apocalipse**: Subgrave violento de 75 Hz com corneta de emergência em varredura rápida.
+   - ⚡ **Despertador Infernal (4 kHz)**: Beeps estroboscópicos de alta penetração no canal auditivo.
+   - 🔥 **Alarme de Incêndio Industrial**: Padrão oficial *Temporal Code-3* de emergência.
+   - 📣 **Buzina de Trem / Airhorn**: Acorde de metais cortante e agressivo.
+   - 🔩 **Metal Screech / Feedback FM**: Dissonância áspera em alta frequência.
+   - 💥 **Salto Caótico Multitom**: Frequências alternando a cada 110 ms para anular neuro-adaptação.
+   - ☣ **Pulso Dissonante (Tritone)**: Intervalo musical de trítono calculado para acordar o córtex.
 
-## 🚀 Funcionalidades Principais
+2. **Desafios Obrigatórios para Desligar (Anti-Zumbi)**:
+   O alarme **não tem botão de soneca** e o som continua tocando até vencer os desafios configurados:
+   - 🔢 **Cálculo Matemático**: Operações aritméticas progressivas com teclado numérico tátil.
+   - 🧠 **Genius / Sequência Sonora de Memória**: Memorizar e repetir padrões de cores e tons.
+   - ⌨️ **Digitação de Foco**: Digitar frases motivacionais sem errar.
+   - 🎯 **Caça aos Alvos**: Tocar em botões que se teletransportam pela tela antes de sumirem.
+   - 🔥 **Turbo Tap & Chacoalhar**: Encher barra de adrenalina tocando ou agitando o telemóvel.
+   - 🎲 **Sorteio Aleatório**: Um desafio surpresa a cada manhã.
+   - **Regra de Rodadas por Dificuldade**: Normal = 1 rodada | Difícil = 3 rodadas | Insano = 5 rodadas.
 
-### 🧠 1. Despertar Inteligente & Monitoramento do Sono
-- **Algoritmo de Ciclos Ultradianos (90 min)**: Monitora os ciclos de sono (*Sono Leve N1/N2*, *Sono Profundo N3*, *Sono REM*).
-- **Janela Flexível de Despertar (15m, 20m, 30m)**: Em vez de te arrancar abruptamente de um sono profundo na hora limite, o app identifica o momento exato em que você entra em sono leve e dispara o alarme.
-- **Detecção Acústica de Movimento**: Analisa micro-movimentos nos lençóis e ruídos corporais com a Web Audio API (quando permitido) para confirmar que você já está na fase leve.
-- **Calculadora de Ciclos**: Mostra exatamente a que horas você deve ir dormir ou acordar para completar 4, 5 ou 6 ciclos inteiros de sono restaurador.
-- **Tela Noturna Minimalista AMOLED**: Relógio noturno de baixa luminosidade com protetor de tela, Wake Lock API (para não apagar) e sons relaxantes para adormecer (Chuva, Ruído Rosa, Ondas Alfa 432Hz e Fogueira com timer de desligamento automático).
-
-### 🚨 2. Sistema de Som Ultra-Alto & Anti-Sono Pesado
-- **Sintetizador Puro via Web Audio API**: Não depende de arquivos externos ou internet, com zero latência.
-- **Compressão Dinâmica & Gain Booster**: Otimiza a saída de decibéis para furar qualquer sono pesado.
-- **4 Tipos de Alarmes Estridentes**:
-  - 🚨 **Sirene Nuclear / Tornado**: Varredura senoidal com subgrave cortante.
-  - ⚡ **Despertador Infernal (4kHz)**: Frequência ressonante mais sensível ao ouvido humano.
-  - 📢 **Buzina de Trem / Airhorn**: Harmonias metálicas agressivas.
-  - ☣ **Pulso Dissonante (Tritone)**: Intervalo musical de alta tensão neuro-acústica.
-- **Alerta Estroboscópico Visual**: Piscar rápido da tela para despertar a visão mesmo com olhos fechados.
-- **Vibração Háptica**: Pulsos de vibração contínuos em dispositivos móveis compatíveis.
-
-### 🧩 3. Desafios Obrigatórios para Desligar
-O alarme **não tem botão de soneca** e o som **não para** até que você vença o desafio selecionado:
-- 🔢 **Cálculo Matemático Mental**: Contas aritméticas progressivas (Níveis: Normal, Difícil e Insano) com teclado numérico tátil rápido.
-- 🧠 **Genius Musical / Sequência de Memória**: Padrão de 4 a 6 passos luminosos e sonoros para testar a retenção cognitiva imediata.
-- ⌨️ **Digitação de Foco**: Digitar frases motivacionais anti-procrastinação sem errar nenhuma letra.
-- 🎯 **Caça aos Alvos / Reflexo**: Tocar em botões fugitivos que se teletransportam pela tela antes que desapareçam.
-- 🔥 **Turbo Tap & Chacoalhar**: Encher uma barra de adrenalina através de toques furiosos ou agitação do acelerômetro do celular.
-- 🎲 **Modo Aleatório**: Sorteia um desafio surpresa a cada manhã para seu cérebro nunca se acostumar!
+3. **Arquitetura Multiplataforma**:
+   - **Web / PWA**: Funciona diretamente no navegador em qualquer telemóvel, tablet ou PC com a Web Audio API sintetizada em tempo real (zero latência e sem downloads externos de som).
+   - **Android Nativo**: Suporte a AlarmManager exato em modo de repouso profundo (`setExactAndAllowWhileIdle`), `WakeLock` para ligar a tela com o telemóvel bloqueado, e serviço em primeiro plano prioritário.
 
 ---
 
@@ -42,20 +33,31 @@ O alarme **não tem botão de soneca** e o som **não para** até que você ven�
 - **React 19 + TypeScript**
 - **Vite**
 - **Tailwind CSS v4**
-- **Web Audio API** (Sintetizadores modulares LFO, BiquadFilter, DynamicsCompressor, AnalyserNode)
-- **Screen Wake Lock API** (Impede suspensão do sistema durante o sono)
+- **Capacitor 8**
+- **Web Audio API**
 - **Lucide Icons & Canvas Confetti**
 
 ---
 
-## 🏃 Como Rodar o Projeto
+## 🚀 Como Executar
 
-No terminal do projeto:
-
+### Desenvolvimento Local
 ```bash
-# Iniciar o servidor de desenvolvimento
+npm install
 npm run dev
 ```
 
-Abra no navegador em `http://localhost:5173`.
-Também pode ser instalado como Web App no celular adicionando à tela inicial!
+### Compilar para Produção (Web)
+```bash
+npm run build
+```
+Os ficheiros estáticos serão gerados na pasta `dist/`, prontos para qualquer hospedagem (Vercel, Netlify, GitHub Pages, Apache/Nginx).
+
+### Compilar App Android (.apk)
+```bash
+npm run build
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
+O APK instalável é gerado em `android/app/build/outputs/apk/debug/app-debug.apk`.
